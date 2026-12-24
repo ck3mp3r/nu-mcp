@@ -82,8 +82,6 @@ jobs:
           - os: ubuntu-latest
             nix_system: x86_64-linux
           - os: macos-15
-            nix_system: x86_64-darwin
-          - os: macos-15
             nix_system: aarch64-darwin
           - os: ubuntu-24.04-arm
             nix_system: aarch64-linux
@@ -172,10 +170,6 @@ jobs:
             {
               name: "aarch64-linux"
               hash: (open $"./artifacts/nu-mcp-assets-aarch64-linux/nu-mcp-($version)-aarch64-linux.sha256" | str trim)
-            }
-            {
-              name: "x86_64-darwin"
-              hash: (open $"./artifacts/nu-mcp-assets-x86_64-darwin/nu-mcp-($version)-x86_64-darwin.sha256" | str trim)
             }
             {
               name: "x86_64-linux"
