@@ -517,11 +517,11 @@
       },
       "locked": {
         "dir": "rustnix",
-        "lastModified": 1797727396,
-        "narHash": "sha256-MbAXjPV/26f1LweW/A3XcJvzW17Ju+6o6VRJqIWX3yo=",
+        "lastModified": 1797880638,
+        "narHash": "sha256-1WgGVGBSqPy8kEDJxjzRLsYYi4RxLfW2oPZCq8Ni1+Y=",
         "owner": "ck3mp3r",
         "repo": "flakes",
-        "rev": "9f2fb8e0ca679d3250cc46b9d48f850e02905a23",
+        "rev": "7209682cb4b7043f2f0bc9a8c8dc713029386295",
         "type": "github"
       },
       "original": {

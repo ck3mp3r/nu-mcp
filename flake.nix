@@ -34,7 +34,6 @@
         system,
         ...
       }: let
-        supportedTargets = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
         overlays = [
           inputs.topiary-nu.overlays.default
           inputs.base-nixpkgs.overlays.default
@@ -114,41 +113,17 @@
             else {};
         };
 
-        # Build regular packages (no archives)
-        regularPackages = inputs.rustnix.lib.rust.buildTargetOutputs {
-          inherit
-            cargoToml
-            cargoLock
-            overlays
-            pkgs
-            system
-            installData
-            supportedTargets
-            ;
+        build = inputs.rustnix.lib.rust.buildTargetOutputs {
+          inherit cargoToml cargoLock overlays system installData;
           nixpkgs = inputs.nixpkgs;
           src = ./.;
-          packageName = "nu-mcp";
-          archiveAndHash = false;
-          nativeBuildInputs = [pkgs.nushell];
+          pname = "nu-mcp";
+          bundle = true;
+          args = {
+            nativeBuildInputs = [pkgs.nushell];
+          };
         };
-
-        # Build archive packages (creates archive with system name)
-        archivePackages = inputs.rustnix.lib.rust.buildTargetOutputs {
-          inherit
-            cargoToml
-            cargoLock
-            overlays
-            pkgs
-            system
-            installData
-            supportedTargets
-            ;
-          nixpkgs = inputs.nixpkgs;
-          src = ./.;
-          packageName = "archive";
-          archiveAndHash = true;
-          nativeBuildInputs = [pkgs.nushell];
-        };
+        buildPackages = build.packages;
       in {
         apps = {
           default = {
@@ -162,9 +137,7 @@
             inherit pkgs cargoToml mkToolPackage;
           };
         in
-          regularPackages
-          // archivePackages
-          // toolPackages;
+          buildPackages // {archive = buildPackages.bundle;} // toolPackages;
 
         devShells = {
           # Regular shell for development - loaded from devenv.nix module
